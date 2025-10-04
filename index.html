@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TranquilBeam — Comfort & Encouragement</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- React + Recharts for chart -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script crossorigin src="https://unpkg.com/recharts/umd/Recharts.min.js"></script>
+
+<!-- jsPDF -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<!-- Supabase optional backup -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <h1 id="greeting"><span id="icon"></span> <span id="text"></span></h1>
+
+  <input id="nameInput" type="text" placeholder="Enter your name" />
+  <button id="resetButton">Reset Name</button>
+
+  <div class="card">
+    <p id="comfortVerse"></p>
+    <p id="encouragementQuote"></p>
+  </div>
+
+  <p id="clock"></p>
+  <p id="date"></p>
+
+  <div class="controls">
+    <button id="nextVerse">Need more encouragement 🌿</button>
+    <button id="prayerModeButton">Enter Prayer Mode 🙏</button>
+    <button id="journalButton">Open Prayer Journal 🕊️</button>
+  </div>
+
+  <section class="card">
+    <h2>Weekly Reflection Chart</h2>
+    <div id="chartRoot" style="width:100%;height:300px;"></div>
+  </section>
+</div>
+
+<!-- Prayer Overlay -->
+<div id="prayerOverlay" class="overlay hidden">
+  <div class="prayer-card">
+    <p id="prayerText"></p>
+    <p id="reflectionText"></p>
+    <div class="audio-control">
+      <label><input id="musicToggle" type="checkbox"> Play Ambient Music 🎵</label>
+    </div>
+    <button id="exitPrayerButton">Return ✨</button>
+    <audio id="ambientMusic" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2023/04/20/audio_3ff4ebf79e.mp3?filename=peaceful-garden-142163.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</div>
+
+<!-- Journal Overlay -->
+<div id="journalOverlay" class="overlay hidden">
+  <div class="journal-card">
+    <h2>🕯️ My Prayer Journal</h2>
+    <textarea id="journalInput" placeholder="Write a reflection, gratitude, or prayer..."></textarea>
+
+    <div class="journal-actions">
+      <button id="saveJournalButton">Save Entry 💾</button>
+      <button id="viewJournalButton">View Past Entries 📖</button>
+      <button id="exportPdfButton">Export PDF 📤</button>
+      <button id="closeJournalButton">Close ❌</button>
+    </div>
+
+    <!-- Private Mode -->
+    <div id="privateModeSection" class="private-section">
+      <label><input id="privateModeToggle" type="checkbox"> Enable Private Mode 🔒</label>
+      <input id="setPinInput" type="password" placeholder="Set PIN" />
+    </div>
+
+    <div id="unlockSection" class="hidden unlock-area">
+      <input id="unlockInput" type="password" placeholder="Enter PIN to unlock" />
+      <button id="unlockButton">Unlock 🔓</button>
+    </div>
+
+    <div id="journalEntries" class="journal-entries hidden"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+:root {
+  --primary: #FFE28C;
+  --secondary: #A8D5BA;
+  --accent: #C6B5E5;
+  --text: #222;
+  --muted: rgba(0,0,0,0.6);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(270deg,#FFE28C,#A8D5BA,#C6B5E5);
+  background-size: 300% 300%;
+  animation: gradientShift 20s ease infinite;
+  margin:0; padding:24px; color:var(--text);
+}
+
+h1 { font-family:'Poppins', sans-serif; font-weight:600; font-size:1.8rem; display:flex; gap:10px; align-items:center; }
+h2 { font-family:'Poppins', sans-serif; font-weight:500; }
+
+.container { max-width:900px; margin:auto; }
+.card { background:rgba(255,255,255,0.12); border-radius:14px; padding:16px; margin:12px 0; box-shadow:0 8px 24px rgba(0,0,0,0.15); }
+
+input, textarea { width:100%; padding:10px; border-radius:8px; border:none; margin:4px 0; font-family:inherit; }
+textarea { min-height:120px; resize:vertical; }
+
+button {
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  border:none; border-radius:12px; padding:10px 16px; color:var(--text); font-weight:500; cursor:pointer;
+  transition:transform 0.2s, opacity 0.2s;
+}
+button:hover { opacity:0.95; transform:translateY(-2px); }
+
+.controls { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+
+.overlay { position:fixed; inset:0; display:flex; justify-content:center; align-items:center; z-index:100; transition:opacity 0.4s ease; }
+.overlay.hidden { pointer-events:none; opacity:0; }
+
+.prayer-card, .journal-card { width:90%; max-width:520px; background:rgba(255,255,255,0.95); color:#222; border-radius:14px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.4); }
+.journal-entries { max-height:280px; overflow:auto; background:rgba(255,255,255,0.9); padding:12px; border-radius:8px; color:#111; }
+.journal-entry { padding:8px 6px; border-bottom:1px solid #eee; margin-bottom:8px; }
+
+.private-section, .unlock-area { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.locked { filter:blur(8px); pointer-events:none; user-select:none; opacity:0.85; }
+
+@keyframes gradientShift {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+@media(max-width:600px){
+  h1{font-size:1.4rem;}
+  .prayer-card,.journal-card{padding:16px;}
+}
